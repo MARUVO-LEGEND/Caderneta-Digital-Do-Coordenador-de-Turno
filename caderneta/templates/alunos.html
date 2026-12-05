@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Alunos{% endblock %}
+{% block conteudo %}
+<h1>Alunos</h1>
+<form method="get" class="filtros" role="search" aria-label="Pesquisar alunos">
+  <div class="campo"><label for="q">Nome ou número</label><input id="q" name="q" value="{{ q }}"></div>
+  <div class="campo"><label for="turma">Turma</label>
+    <select id="turma" name="turma"><option value="">Todas</option>
+      {% for t in turmas %}<option value="{{ t.id }}" {{ 'selected' if turma_id == t.id|string }}>{{ t.nome }}</option>{% endfor %}
+    </select></div>
+  <button type="submit" class="botao botao-secundario">Pesquisar</button>
+</form>
+{% if pode_escrever %}<p><a class="botao" href="{{ url_for('escola.aluno_novo') }}">Registar aluno</a></p>{% endif %}
+{% if alunos %}
+<div class="tabela-rolavel"><table>
+  <caption class="so-leitor">Lista de alunos</caption>
+  <thead><tr><th scope="col">N.º</th><th scope="col">Nome</th><th scope="col">Turma</th></tr></thead>
+  <tbody>{% for a in alunos %}
+    <tr><td>{{ a.numero }}</td><th scope="row"><a href="{{ url_for('escola.aluno', aluno_id=a.id) }}">{{ a.nome }}</a></th><td>{{ a.turma }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p>Nenhum aluno encontrado.</p>{% endif %}
+{% endblock %}

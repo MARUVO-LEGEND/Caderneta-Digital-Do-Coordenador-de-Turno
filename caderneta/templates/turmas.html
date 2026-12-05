@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import resumo_erros, erro_campo, invalido %}
+{% block titulo %}Turmas{% endblock %}
+{% block conteudo %}
+<h1>Turmas</h1>
+{% if turmas %}
+<div class="tabela-rolavel">
+<table>
+  <caption class="so-leitor">Lista de turmas</caption>
+  <thead><tr><th scope="col">Turma</th><th scope="col">Turno</th><th scope="col">Curso</th><th scope="col">Classe</th><th scope="col">Alunos</th></tr></thead>
+  <tbody>{% for t in turmas %}
+    <tr><th scope="row">{{ t.nome }}</th><td>{{ t.turno }}</td><td>{{ t.curso }}</td><td>{{ t.classe }}</td>
+        <td><a href="{{ url_for('escola.alunos', turma=t.id) }}">{{ t.n_alunos }}</a></td></tr>
+  {% endfor %}</tbody>
+</table>
+</div>
+{% else %}<p>Ainda não existem turmas.</p>{% endif %}
+
+{% if pode_escrever %}
+<h2>Criar turma</h2>
+{{ resumo_erros(erros) }}
+<form method="post" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="nome">Nome da turma</label>
+    {{ erro_campo(erros, 'nome') }}
+    <input id="nome" name="nome" value="{{ v.nome }}" maxlength="30" required{{ invalido(erros, 'nome') }}></div>
+  <div class="campo"><label for="turno">Turno</label>
+    {{ erro_campo(erros, 'turno') }}
+    <select id="turno" name="turno" required{{ invalido(erros, 'turno') }}>
+      <option value="">Escolha o turno</option>
+      {% for t in turnos %}<option value="{{ t }}" {{ 'selected' if v.turno == t }}>{{ t }}</option>{% endfor %}
+    </select></div>
+  <div class="campo"><label for="curso">Curso</label>
+    {{ erro_campo(erros, 'curso') }}
+    <input id="curso" name="curso" value="{{ v.curso }}" maxlength="80" required{{ invalido(erros, 'curso') }}></div>
+  <div class="campo"><label for="classe">Classe</label>
+    {{ erro_campo(erros, 'classe') }}
+    <input id="classe" name="classe" value="{{ v.classe }}" maxlength="20" placeholder="por exemplo, 10.ª" required{{ invalido(erros, 'classe') }}></div>
+  <button type="submit" class="botao">Criar turma</button>
+</form>
+{% endif %}
+{% endblock %}

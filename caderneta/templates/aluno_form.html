@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import resumo_erros, erro_campo, invalido %}
+{% block titulo %}Registar aluno{% endblock %}
+{% block conteudo %}
+<h1>Registar aluno</h1>
+<p class="ajuda">Use apenas dados fictícios.</p>
+{{ resumo_erros(erros) }}
+<form method="post" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="numero">Número do aluno</label>
+    {{ erro_campo(erros, 'numero') }}
+    <input id="numero" name="numero" value="{{ v.numero }}" maxlength="20" required{{ invalido(erros, 'numero') }}></div>
+  <div class="campo"><label for="nome">Nome completo</label>
+    {{ erro_campo(erros, 'nome') }}
+    <input id="nome" name="nome" value="{{ v.nome }}" maxlength="100" required{{ invalido(erros, 'nome') }}></div>
+  <div class="campo"><label for="turma_id">Turma</label>
+    {{ erro_campo(erros, 'turma_id') }}
+    <select id="turma_id" name="turma_id" required{{ invalido(erros, 'turma_id') }}>
+      <option value="">Escolha a turma</option>
+      {% for t in turmas %}<option value="{{ t.id }}" {{ 'selected' if v.turma_id == t.id|string }}>{{ t.nome }} ({{ t.turno }})</option>{% endfor %}
+    </select></div>
+  <button type="submit" class="botao">Guardar aluno</button>
+  <a href="{{ url_for('escola.alunos') }}">Cancelar</a>
+</form>
+{% endblock %}

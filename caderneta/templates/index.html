@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado_etiqueta %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<h1>Início</h1>
+<section aria-labelledby="h-indicadores">
+  <h2 id="h-indicadores">Indicadores</h2>
+  <ul class="cartoes">
+    <li><span class="numero">{{ resumo.ocorrencias }}</span> ocorrências registadas</li>
+    <li><span class="numero">{{ resumo.alunos }}</span> alunos</li>
+    <li><span class="numero">{{ resumo.por_cumprir }}</span> medidas por cumprir</li>
+    <li><span class="numero">{{ resumo.em_cumprimento }}</span> medidas em cumprimento</li>
+    <li><span class="numero">{{ resumo.cumpridas }}</span> medidas cumpridas</li>
+    <li class="{{ 'alerta-atraso' if resumo.em_atraso }}"><span class="numero">{{ resumo.em_atraso }}</span> medidas com prazo ultrapassado</li>
+  </ul>
+</section>
+<section aria-labelledby="h-recentes">
+  <h2 id="h-recentes">Ocorrências recentes</h2>
+  {% if recentes %}
+  <ul>{% for o in recentes %}<li><a href="{{ url_for('ocorrencias.detalhe', oc_id=o.id) }}">{{ o.data|data_pt }} — {{ o.tipo }}</a></li>{% endfor %}</ul>
+  {% else %}<p>Ainda não há ocorrências registadas.</p>{% endif %}
+  {% if pode_escrever %}<p><a class="botao" href="{{ url_for('ocorrencias.nova') }}">Registar ocorrência</a></p>{% endif %}
+</section>
+{% endblock %}

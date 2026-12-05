@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{% endblock %} · Caderneta Digital</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="topo">
+    <p class="marca">Caderneta Digital do Coordenador</p>
+    {% if g.user %}
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="{{ url_for('escola.index') }}">Início</a></li>
+        <li><a href="{{ url_for('ocorrencias.listar') }}">Ocorrências</a></li>
+        <li><a href="{{ url_for('escola.alunos') }}">Alunos</a></li>
+        <li><a href="{{ url_for('escola.turmas') }}">Turmas</a></li>
+      </ul>
+    </nav>
+    <form method="post" action="{{ url_for('auth.logout') }}" class="sessao">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <span>{{ g.user.nome }} <span class="suave">({{ g.user.perfil }})</span></span>
+      <button type="submit" class="botao botao-secundario">Terminar sessão</button>
+    </form>
+    {% endif %}
+  </header>
+  <main id="conteudo" tabindex="-1">
+    {% with mensagens = get_flashed_messages() %}
+      {% if mensagens %}<div class="alerta alerta-ok" role="status">{% for m in mensagens %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block conteudo %}{% endblock %}
+  </main>
+  <footer class="rodape"><p>Todos os dados desta aplicação são fictícios (Lei n.º 22/11, de 17 de Junho).</p></footer>
+</body>
+</html>

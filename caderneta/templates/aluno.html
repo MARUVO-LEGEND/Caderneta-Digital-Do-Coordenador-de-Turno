@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado_etiqueta %}
+{% block titulo %}{{ a.nome }}{% endblock %}
+{% block conteudo %}
+{% set estados = {'por_cumprir': 'Por cumprir', 'em_cumprimento': 'Em cumprimento', 'cumprida': 'Cumprida'} %}
+<h1>{{ a.nome }}</h1>
+<p>N.º {{ a.numero }} · Turma {{ a.turma }} ({{ a.turno }}) · {{ a.curso }}, {{ a.classe }}</p>
+
+<h2>Histórico: ocorrências</h2>
+{% if ocorrencias %}
+<div class="tabela-rolavel"><table>
+  <caption class="so-leitor">Ocorrências em que o aluno participou</caption>
+  <thead><tr><th scope="col">Data</th><th scope="col">Tipo</th><th scope="col">Participação</th><th scope="col">Descrição</th></tr></thead>
+  <tbody>{% for o in ocorrencias %}
+    <tr><td>{{ o.data|data_pt }}</td>
+        <th scope="row"><a href="{{ url_for('ocorrencias.detalhe', oc_id=o.id) }}">{{ o.tipo }}</a></th>
+        <td>{{ 'Envolvido' if o.papel == 'envolvido' else 'Testemunha' }}</td>
+        <td>{{ o.descricao|truncate(90) }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p>Este aluno não tem ocorrências registadas.</p>{% endif %}
+
+<h2>Histórico: medidas aplicadas</h2>
+{% if medidas %}
+<div class="tabela-rolavel"><table>
+  <caption class="so-leitor">Medidas aplicadas ao aluno</caption>
+  <thead><tr><th scope="col">Decisão</th><th scope="col">Medida</th><th scope="col">Estado</th><th scope="col">Prazo</th><th scope="col">Ocorrência</th></tr></thead>
+  <tbody>{% for m in medidas %}
+    <tr><td>{{ m.data_decisao|data_pt }}</td><td>{{ m.tipo }}</td>
+        <td>{{ estado_etiqueta(m.estado, estados) }}</td>
+        <td>{{ m.prazo|data_pt if m.prazo else '—' }}</td>
+        <td><a href="{{ url_for('ocorrencias.detalhe', oc_id=m.ocorrencia_id) }}">n.º {{ m.ocorrencia_id }}</a></td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p>Este aluno não tem medidas registadas.</p>{% endif %}
+{% endblock %}

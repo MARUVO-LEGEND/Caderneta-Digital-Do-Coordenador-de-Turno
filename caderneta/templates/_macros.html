@@ -1,0 +1,38 @@
+{% macro resumo_erros(erros) %}
+{% if erros %}
+<div class="alerta alerta-erro" role="alert" id="resumo-erros">
+  <p><strong>Há {{ erros|length }} {{ 'problema' if erros|length == 1 else 'problemas' }} a corrigir:</strong></p>
+  <ul>{% for campo, msg in erros %}<li><a href="#{{ campo }}">{{ msg }}</a></li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro erro_campo(erros, campo) %}{% for c, msg in erros if c == campo %}<p class="erro-campo" id="erro-{{ campo }}">{{ msg }}</p>{% endfor %}{% endmacro %}
+
+{% macro invalido(erros, campo) %}{% if erros|selectattr('0', 'equalto', campo)|list|length %} aria-invalid="true" aria-describedby="erro-{{ campo }}"{% endif %}{% endmacro %}
+
+{% macro caixas_alunos(campo, grupos, seleccionados, erros, legenda, ajuda) %}
+<fieldset class="grupo" id="{{ campo }}" tabindex="-1">
+  <legend>{{ legenda }}</legend>
+  <p class="ajuda">{{ ajuda }}</p>
+  {{ erro_campo(erros, campo) }}
+  {% for titulo, itens in grupos %}
+  <fieldset class="subgrupo">
+    <legend>{{ titulo }}</legend>
+    <ul class="caixas">
+      {% for a in itens %}
+      <li>
+        <input type="checkbox" id="{{ campo }}-{{ a.id }}" name="{{ campo }}" value="{{ a.id }}"
+               {% if a.id in seleccionados %}checked{% endif %}>
+        <label for="{{ campo }}-{{ a.id }}">{{ a.nome }} <span class="suave">(n.º {{ a.numero }})</span></label>
+      </li>
+      {% endfor %}
+    </ul>
+  </fieldset>
+  {% else %}
+  <p>Ainda não existem alunos. <a href="{{ url_for('escola.aluno_novo') }}">Registe um aluno</a> primeiro.</p>
+  {% endfor %}
+</fieldset>
+{% endmacro %}
+
+{% macro estado_etiqueta(estado, estados) %}<span class="etiqueta etiqueta-{{ estado }}">{{ estados[estado] }}</span>{% endmacro %}
