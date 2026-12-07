@@ -21,7 +21,7 @@
 
 ### Porque este objectivo
 
-Os módulos 3 (ocorrências) e 4 (medidas) do produto mínimo dependem dos utilizadores e dos alunos já criados na Sprint 2. Fechá-los agora deixa a Sprint 4 livre para o módulo 5 (histórico do aluno), que reúne ocorrências e medidas.
+Os módulos 3 (ocorrências) e 4 (medidas) do produto mínimo dependem dos utilizadores e dos alunos já criados na Sprint 2. O módulo 5 (histórico do aluno) foi adiantado nesta sprint (S3-09), porque a ficha do aluno só precisa das ocorrências e das medidas. Isto deixa a Sprint 4 livre para os encarregados, os contactos, o resumo por turma, os testes manuais e as correcções.
 
 ### Lista da sprint (issues escolhidas)
 
@@ -35,7 +35,8 @@ Os módulos 3 (ocorrências) e 4 (medidas) do produto mínimo dependem dos utili
 | S3-05 | Acesso por perfil nas ocorrências e nas medidas | História 1 | Mauro | |
 | S3-06 | Dados de teste fictícios de ocorrências e medidas, e testes dos dois módulos | Lei n.º 22/11 | Rossana | |
 | S3-07 | Actualizar README e `processo.md` (Desafio a vigiar, regras do quadro) | Actividades 5 e 6 | Josemar | |
-| S3-08 | Preparar a Sprint 4: refinar a História 6 (histórico do aluno) e ordenar os pedidos fora do produto mínimo | Actividade 10 | Rossana | |
+| S3-08 | Preparar a Sprint 4: ordenar e justificar os pedidos fora do produto mínimo (encarregados, contactos, relatórios por turma) | Actividade 10 | Rossana | |
+| S3-09 | Ficha do aluno com o histórico de ocorrências e medidas (módulo 5, adiantado) | História 6 | Mauro | |
 
 > Todas as issues devem ter a sprint atribuída no campo Iteration do quadro.
 
@@ -44,6 +45,7 @@ Os módulos 3 (ocorrências) e 4 (medidas) do produto mínimo dependem dos utili
 - S3-02 e S3-04 dependem do modelo de dados (S3-01, do Josemar): alinhar cedo a estrutura das tabelas ou ficheiros.
 - S3-04 depende de S3-02, porque uma medida liga-se a uma ocorrência e a um aluno.
 - S3-05 depende de S3-02 e S3-04.
+- S3-09 (histórico) depende de S3-02 (ocorrências) e S3-04 (medidas).
 - S3-06 (testes) só fecha depois de os módulos estarem integrados na `main`.
 - Os formulários de S3-02 devem usar a base de interface da Sprint 2 e os ajustes de S3-03.
 
@@ -124,7 +126,7 @@ Formato escrito: três linhas por membro (o que fiz, o que vou fazer, impediment
 - **Itens que passam para a Sprint 4** (e porquê):
 - **Revisão da secção «Desafio a vigiar» do `processo.md`:** (actualizada? sim/não)
 
-> Atenção ao calendário: a Sprint 4 vai de 6 a 9 de Dezembro e deve incluir o módulo 5 (histórico do aluno), que é obrigatório. Não o deixem para a Sprint 5.
+> Atenção ao calendário: a Sprint 4 vai de 6 a 9 de Dezembro. O histórico do aluno (módulo 5) já foi adiantado na S3-09, por isso a Sprint 4 deve tratar dos encarregados e contactos, do resumo por turma, dos testes manuais (telemóvel e teclado) e das correcções. A Sprint 5 não deve ter funcionalidades novas.
 
 ---
 

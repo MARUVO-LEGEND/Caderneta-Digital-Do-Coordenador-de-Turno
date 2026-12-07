@@ -1,7 +1,31 @@
 # Caderneta Digital do Coordenador de Turno
 
+Engenharia de Software I · Lab #02 · ISPTEC 2026/2027 · Docente: Judson Paiva
+
+## Equipa
+
+| Membro | Responsabilidade (Scrum) |
+|---|---|
+| Rossana Bastos | Product Owner |
+| Josemar Nzola | Scrum Master |
+| Mauro Martins | Developer |
+
+Os três membros também desenvolvem. **Grupo:** G__ · **Turma:** M__
+
+## Onde está cada coisa
+
+| O quê | Onde |
+|---|---|
+| Requisitos, actores, regras de negócio e casos de uso | [`docs/requisitos.md`](docs/requisitos.md) e [`docs/diagrama-casos-de-uso.png`](docs/diagrama-casos-de-uso.png) |
+| Histórias de utilizador e issues | [`docs/issues-e-historias-de-utilizador.md`](docs/issues-e-historias-de-utilizador.md) |
+| Registo das sprints (planeamento, reuniões, revisão, retrospectiva, medidas de fluxo) | [`sprints/`](sprints/) |
+| Quadro Kanban | (colar aqui o link do GitHub Projects) |
+| Processo do grupo (`processo.md`) | (colar aqui o link, se estiver no repositório) |
+
+---
+
 Aplicação web responsiva (computador e telemóvel) para apoiar o coordenador de turno.
-Esta versão corresponde ao **Sprint 3**: ocorrências com vários alunos, testemunhas e intervenientes, e medidas com estado de cumprimento. Inclui a base necessária (autenticação por perfil, turmas e alunos) e a ficha do aluno com histórico.
+Esta versão inclui a **Sprint 2** (autenticação por perfil; criar, editar, listar e pesquisar turmas e alunos) e a **Sprint 3** (ocorrências com vários alunos, testemunhas e intervenientes; medidas com estado de cumprimento), mais a ficha do aluno com histórico.
 
 > Todos os dados são **fictícios** (Lei n.º 22/11, de 17 de Junho).
 
@@ -38,7 +62,7 @@ Em produção ou publicação, defina a variável de ambiente `SECRET_KEY` com u
 | `caderneta/schema.sql` | Modelo de dados (issue S3-01) |
 | `caderneta/ocorrencias.py` | Ocorrências (S3-02, S3-05) |
 | `caderneta/medidas.py` | Medidas e estado de cumprimento (S3-04) |
-| `caderneta/escola.py` | Painel, turmas, alunos e histórico do aluno |
+| `caderneta/escola.py` | Painel, turmas e alunos (criar, editar, pesquisar) e histórico do aluno (S2-04, S2-05) |
 | `caderneta/auth.py` | Início de sessão e acesso por perfil |
 | `caderneta/templates/`, `static/style.css` | Interface responsiva e acessível (S3-03) |
 | `caderneta/db.py` | Ligação à BD e dados fictícios (S3-06) |
@@ -62,6 +86,7 @@ A base de dados é um ficheiro SQLite. Em plataformas como a Vercel o sistema de
 ## 2. Manual do utilizador (resumo)
 
 1. **Entrar:** introduza o e-mail e a palavra-passe.
+1b. **Turmas e alunos:** em *Turmas* e *Alunos* o coordenador cria, edita (ligação «Editar») e pesquisa; a direcção só consulta.
 2. **Registar uma ocorrência:** *Ocorrências* → *Registar ocorrência*. Indique data, tipo e descrição, marque os alunos envolvidos (pode escolher vários, de turmas diferentes), os alunos testemunhas e, opcionalmente, outras pessoas, uma por linha no formato «Nome; Função».
 3. **Registar uma medida:** abra a ocorrência → *Registar medida*. Só pode escolher alunos envolvidos nessa ocorrência.
 4. **Acompanhar o cumprimento:** na ocorrência, altere o estado da medida (por cumprir, em cumprimento, cumprida).
@@ -76,6 +101,6 @@ Acessibilidade: navegação só com teclado, ligação «Saltar para o conteúdo
 python -m pytest -q
 ```
 
-Resultado da última execução: **21 testes, todos aprovados**. Cobrem: exigência de início de sessão, mensagem de erro no login, protecção CSRF, perfil de direcção só de consulta, registo de ocorrência com vários alunos, validações (data futura, hora, tipo, descrição, alunos), escape de HTML, edição, pesquisa, registo de medidas, mudança de estado, histórico do aluno, painel e redirecionamento seguro.
+Resultado da última execução: **36 testes, todos aprovados**. Cobrem (`tests/test_sprint2.py` e `tests/test_sprint3.py`): exigência de início de sessão, mensagem de erro no login, protecção CSRF, perfil de direcção só de consulta, registo de ocorrência com vários alunos, validações (data futura, hora, tipo, descrição, alunos), escape de HTML, edição, pesquisa, registo de medidas, mudança de estado, histórico do aluno, painel e redirecionamento seguro.
 
 Testes manuais ainda por fazer pelo grupo (registar no relatório): navegação só com teclado, ecrã de telemóvel e contraste.

@@ -5,6 +5,7 @@
 {% set estados = {'por_cumprir': 'Por cumprir', 'em_cumprimento': 'Em cumprimento', 'cumprida': 'Cumprida'} %}
 <h1>{{ a.nome }}</h1>
 <p>N.º {{ a.numero }} · Turma {{ a.turma }} ({{ a.turno }}) · {{ a.curso }}, {{ a.classe }}</p>
+{% if pode_escrever %}<p><a class="botao botao-secundario" href="{{ url_for('escola.aluno_editar', aluno_id=a.id) }}">Editar aluno</a></p>{% endif %}
 
 <h2>Histórico: ocorrências</h2>
 {% if ocorrencias %}

@@ -73,6 +73,16 @@ Coluna «Em curso»: no máximo **3 itens** (um por membro), para evitar começa
 
 ---
 
+### Documentos produzidos nesta sprint
+
+| Issue | Ficheiro |
+|---|---|
+| S1-08, S1-09 | `docs/requisitos.md` (actores, requisitos funcionais e não funcionais, regras de negócio) |
+| S1-10 | `docs/issues-e-historias-de-utilizador.md` (histórias com critérios de aceitação) |
+| S1-11 | `docs/diagrama-casos-de-uso.svg` e `.png` |
+
+---
+
 ## 2. Reuniões diárias
 
 Formato escrito: três linhas por membro (o que fiz, o que vou fazer, impedimentos). Registar no próprio dia.

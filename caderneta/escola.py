@@ -33,36 +33,40 @@ def index():
     return render_template("index.html", resumo=resumo, recentes=recentes)
 
 
+def _ler_turma(form):
+    v = {campo: form.get(campo, "").strip() for campo in ("nome", "turno", "curso", "classe")}
+    erros = []
+    if not v["nome"] or len(v["nome"]) > 30:
+        erros.append(("nome", "Indique o nome da turma (até 30 caracteres)."))
+    if v["turno"] not in TURNOS:
+        erros.append(("turno", "Escolha o turno da turma."))
+    if not v["curso"] or len(v["curso"]) > 80:
+        erros.append(("curso", "Indique o curso (até 80 caracteres)."))
+    if not v["classe"] or len(v["classe"]) > 20:
+        erros.append(("classe", "Indique a classe, por exemplo 10.ª."))
+    return v, erros
+
+
+def _turma_duplicada(db, v, ignorar_id=None):
+    r = db.execute("SELECT id FROM turma WHERE nome = ? AND turno = ? AND curso = ? AND classe = ?",
+                   (v["nome"], v["turno"], v["curso"], v["classe"])).fetchone()
+    return r is not None and r["id"] != ignorar_id
+
+
 @bp.route("/turmas", methods=("GET", "POST"))
 @login_required
 def turmas():
     db = get_db()
-    erros, valores = [], {"nome": "", "turno": "", "curso": "", "classe": ""}
+    erros, v = [], {"nome": "", "turno": "", "curso": "", "classe": ""}
     if request.method == "POST":
         if g.user["perfil"] not in WRITE_ROLES:
             abort(403)
-        for campo in valores:
-            valores[campo] = request.form.get(campo, "").strip()
-        if not valores["nome"] or len(valores["nome"]) > 30:
-            erros.append(("nome", "Indique o nome da turma (até 30 caracteres)."))
-        if valores["turno"] not in TURNOS:
-            erros.append(("turno", "Escolha o turno da turma."))
-        if not valores["curso"] or len(valores["curso"]) > 80:
-            erros.append(("curso", "Indique o curso (até 80 caracteres)."))
-        if not valores["classe"] or len(valores["classe"]) > 20:
-            erros.append(("classe", "Indique a classe, por exemplo 10.ª."))
+        v, erros = _ler_turma(request.form)
+        if not erros and _turma_duplicada(db, v):
+            erros.append(("nome", "Esta turma já existe."))
         if not erros:
-            existe = db.execute(
-                "SELECT 1 FROM turma WHERE nome = ? AND turno = ? AND curso = ? AND classe = ?",
-                (valores["nome"], valores["turno"], valores["curso"], valores["classe"]),
-            ).fetchone()
-            if existe:
-                erros.append(("nome", "Esta turma já existe."))
-        if not erros:
-            db.execute(
-                "INSERT INTO turma (nome, turno, curso, classe) VALUES (?, ?, ?, ?)",
-                (valores["nome"], valores["turno"], valores["curso"], valores["classe"]),
-            )
+            db.execute("INSERT INTO turma (nome, turno, curso, classe) VALUES (?, ?, ?, ?)",
+                       (v["nome"], v["turno"], v["curso"], v["classe"]))
             db.commit()
             flash("Turma criada com sucesso.")
             return redirect(url_for("escola.turmas"))
@@ -70,7 +74,28 @@ def turmas():
         "SELECT t.*, (SELECT count(*) FROM aluno a WHERE a.turma_id = t.id) AS n_alunos "
         "FROM turma t ORDER BY t.classe, t.nome"
     ).fetchall()
-    return render_template("turmas.html", turmas=lista, erros=erros, v=valores, turnos=TURNOS)
+    return render_template("turmas.html", turmas=lista, erros=erros, v=v, turnos=TURNOS)
+
+
+@bp.route("/turmas/<int:turma_id>/editar", methods=("GET", "POST"))
+@role_required(*WRITE_ROLES)
+def turma_editar(turma_id):
+    db = get_db()
+    turma = db.execute("SELECT * FROM turma WHERE id = ?", (turma_id,)).fetchone()
+    if turma is None:
+        abort(404)
+    erros, v = [], dict(turma)
+    if request.method == "POST":
+        v, erros = _ler_turma(request.form)
+        if not erros and _turma_duplicada(db, v, ignorar_id=turma_id):
+            erros.append(("nome", "Já existe outra turma igual."))
+        if not erros:
+            db.execute("UPDATE turma SET nome = ?, turno = ?, curso = ?, classe = ? WHERE id = ?",
+                       (v["nome"], v["turno"], v["curso"], v["classe"], turma_id))
+            db.commit()
+            flash("Turma actualizada.")
+            return redirect(url_for("escola.turmas"))
+    return render_template("turma_form.html", turma=turma, erros=erros, v=v, turnos=TURNOS)
 
 
 @bp.route("/alunos")
@@ -94,30 +119,64 @@ def alunos():
     return render_template("alunos.html", alunos=lista, turmas=todas, q=q, turma_id=turma_id)
 
 
+def _ler_aluno(form, turmas_lista):
+    v = {campo: form.get(campo, "").strip() for campo in ("numero", "nome", "turma_id")}
+    erros = []
+    if not v["numero"] or len(v["numero"]) > 20:
+        erros.append(("numero", "Indique o número do aluno (até 20 caracteres)."))
+    if not v["nome"] or len(v["nome"]) > 100:
+        erros.append(("nome", "Indique o nome completo do aluno (até 100 caracteres)."))
+    if not v["turma_id"].isdigit() or not any(str(t["id"]) == v["turma_id"] for t in turmas_lista):
+        erros.append(("turma_id", "Escolha a turma do aluno."))
+    return v, erros
+
+
+def _numero_duplicado(db, numero, ignorar_id=None):
+    r = db.execute("SELECT id FROM aluno WHERE numero = ?", (numero,)).fetchone()
+    return r is not None and r["id"] != ignorar_id
+
+
 @bp.route("/alunos/novo", methods=("GET", "POST"))
 @role_required(*WRITE_ROLES)
 def aluno_novo():
     db = get_db()
     turmas_lista = db.execute("SELECT id, nome, turno FROM turma ORDER BY nome").fetchall()
-    erros, valores = [], {"numero": "", "nome": "", "turma_id": ""}
+    erros, v = [], {"numero": "", "nome": "", "turma_id": ""}
     if request.method == "POST":
-        for campo in valores:
-            valores[campo] = request.form.get(campo, "").strip()
-        if not valores["numero"] or len(valores["numero"]) > 20:
-            erros.append(("numero", "Indique o número do aluno (até 20 caracteres)."))
-        if not valores["nome"] or len(valores["nome"]) > 100:
-            erros.append(("nome", "Indique o nome completo do aluno (até 100 caracteres)."))
-        if not valores["turma_id"].isdigit() or not any(str(t["id"]) == valores["turma_id"] for t in turmas_lista):
-            erros.append(("turma_id", "Escolha a turma do aluno."))
-        if valores["numero"] and db.execute("SELECT 1 FROM aluno WHERE numero = ?", (valores["numero"],)).fetchone():
+        v, erros = _ler_aluno(request.form, turmas_lista)
+        if not erros and _numero_duplicado(db, v["numero"]):
             erros.append(("numero", "Já existe um aluno com este número."))
         if not erros:
             db.execute("INSERT INTO aluno (numero, nome, turma_id) VALUES (?, ?, ?)",
-                       (valores["numero"], valores["nome"], int(valores["turma_id"])))
+                       (v["numero"], v["nome"], int(v["turma_id"])))
             db.commit()
             flash("Aluno registado com sucesso.")
             return redirect(url_for("escola.alunos"))
-    return render_template("aluno_form.html", turmas=turmas_lista, erros=erros, v=valores)
+    return render_template("aluno_form.html", titulo="Registar aluno", botao="Guardar aluno",
+                           turmas=turmas_lista, erros=erros, v=v)
+
+
+@bp.route("/alunos/<int:aluno_id>/editar", methods=("GET", "POST"))
+@role_required(*WRITE_ROLES)
+def aluno_editar(aluno_id):
+    db = get_db()
+    atual = db.execute("SELECT * FROM aluno WHERE id = ?", (aluno_id,)).fetchone()
+    if atual is None:
+        abort(404)
+    turmas_lista = db.execute("SELECT id, nome, turno FROM turma ORDER BY nome").fetchall()
+    erros, v = [], {"numero": atual["numero"], "nome": atual["nome"], "turma_id": str(atual["turma_id"])}
+    if request.method == "POST":
+        v, erros = _ler_aluno(request.form, turmas_lista)
+        if not erros and _numero_duplicado(db, v["numero"], ignorar_id=aluno_id):
+            erros.append(("numero", "Já existe outro aluno com este número."))
+        if not erros:
+            db.execute("UPDATE aluno SET numero = ?, nome = ?, turma_id = ? WHERE id = ?",
+                       (v["numero"], v["nome"], int(v["turma_id"]), aluno_id))
+            db.commit()
+            flash("Aluno actualizado.")
+            return redirect(url_for("escola.aluno", aluno_id=aluno_id))
+    return render_template("aluno_form.html", titulo="Editar aluno", botao="Guardar alterações",
+                           turmas=turmas_lista, erros=erros, v=v)
 
 
 @bp.route("/alunos/<int:aluno_id>")
