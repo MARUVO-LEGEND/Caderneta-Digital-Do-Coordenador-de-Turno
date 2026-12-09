@@ -81,6 +81,21 @@ def seed_db():
         "VALUES (1, 1, 'Advertência escrita', 'Advertência escrita comunicada ao encarregado de educação.', "
         "'2026-12-03', '2026-12-10', 'em_cumprimento', 2)"
     )
+    # Sprint 4: encarregados, contactos e reunião de demonstração (telefones fictícios)
+    db.execute("INSERT INTO encarregado (nome, telefone, email) VALUES ('Encarregado Demo Domingos', '900000001', NULL)")
+    db.execute("INSERT INTO encarregado (nome, telefone, email) VALUES ('Encarregada Demo Mateus', '900000002', 'demo@escola.test')")
+    db.execute("INSERT INTO aluno_encarregado (aluno_id, encarregado_id, parentesco) VALUES (1, 1, 'Pai')")
+    db.execute("INSERT INTO aluno_encarregado (aluno_id, encarregado_id, parentesco) VALUES (5, 2, 'Mãe')")
+    db.execute(
+        "INSERT INTO contacto (aluno_id, encarregado_id, data, meio, resumo, registado_por) "
+        "VALUES (1, 1, '2026-12-03', 'Telefone', 'Informado da advertência escrita aplicada ao educando.', 2)"
+    )
+    db.execute(
+        "INSERT INTO reuniao (data, hora, local, motivo, registado_por) "
+        "VALUES ('2026-12-09', '14:30', 'Gabinete da coordenação', 'Acompanhamento da medida aplicada.', 2)"
+    )
+    db.execute("INSERT INTO reuniao_encarregado (reuniao_id, encarregado_id) VALUES (1, 1)")
+    db.execute("INSERT INTO reuniao_aluno (reuniao_id, aluno_id) VALUES (1, 1)")
     db.commit()
 
 

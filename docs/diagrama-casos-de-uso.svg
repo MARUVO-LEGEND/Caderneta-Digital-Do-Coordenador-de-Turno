@@ -14,16 +14,16 @@
 <line x1="126" y1="408" x2="335" y2="458" stroke="#222" stroke-width="1.2"/>
 <line x1="126" y1="408" x2="335" y2="500" stroke="#222" stroke-width="1.2"/>
 <line x1="126" y1="408" x2="335" y2="542" stroke="#222" stroke-width="1.2"/>
-<line x1="126" y1="408" x2="335" y2="584" stroke="#888" stroke-width="1.2" stroke-dasharray="6,4"/>
-<line x1="126" y1="408" x2="335" y2="626" stroke="#888" stroke-width="1.2" stroke-dasharray="6,4"/>
-<line x1="126" y1="408" x2="335" y2="668" stroke="#888" stroke-width="1.2" stroke-dasharray="6,4"/>
-<line x1="126" y1="408" x2="335" y2="752" stroke="#888" stroke-width="1.2" stroke-dasharray="6,4"/>
+<line x1="126" y1="408" x2="335" y2="584" stroke="#222" stroke-width="1.2"/>
+<line x1="126" y1="408" x2="335" y2="626" stroke="#222" stroke-width="1.2"/>
+<line x1="126" y1="408" x2="335" y2="668" stroke="#222" stroke-width="1.2"/>
+<line x1="126" y1="408" x2="335" y2="752" stroke="#222" stroke-width="1.2"/>
 <line x1="126" y1="408" x2="335" y2="794" stroke="#888" stroke-width="1.2" stroke-dasharray="6,4"/>
 <line x1="974" y1="288" x2="765" y2="248" stroke="#222" stroke-width="1.2"/>
 <line x1="974" y1="288" x2="765" y2="374" stroke="#222" stroke-width="1.2"/>
 <line x1="974" y1="288" x2="765" y2="500" stroke="#222" stroke-width="1.2"/>
 <line x1="974" y1="288" x2="765" y2="542" stroke="#222" stroke-width="1.2"/>
-<line x1="974" y1="288" x2="765" y2="668" stroke="#888" stroke-width="1.2" stroke-dasharray="6,4"/>
+<line x1="974" y1="288" x2="765" y2="668" stroke="#222" stroke-width="1.2"/>
 <line x1="126" y1="708" x2="335" y2="710" stroke="#888" stroke-width="1.2" stroke-dasharray="6,4"/>
 <line x1="974" y1="748" x2="765" y2="794" stroke="#888" stroke-width="1.2" stroke-dasharray="6,4"/>
 <ellipse cx="550" cy="80" rx="215" ry="17" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="550" y="84" text-anchor="middle" fill="#222">UC01 Registar turma</text>
@@ -38,11 +38,11 @@
 <ellipse cx="550" cy="458" rx="215" ry="17" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="550" y="462" text-anchor="middle" fill="#222">UC10 Acompanhar cumprimento da medida</text>
 <ellipse cx="550" cy="500" rx="215" ry="17" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="550" y="504" text-anchor="middle" fill="#222">UC11 Consultar histórico do aluno</text>
 <ellipse cx="550" cy="542" rx="215" ry="17" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="550" y="546" text-anchor="middle" fill="#222">UC12 Consultar painel de indicadores</text>
-<ellipse cx="550" cy="584" rx="215" ry="17" fill="#f4f4f4" stroke="#888" stroke-width="1.6" stroke-dasharray="6,4"/><text x="550" y="588" text-anchor="middle" fill="#888">UC13 Registar encarregado</text>
-<ellipse cx="550" cy="626" rx="215" ry="17" fill="#f4f4f4" stroke="#888" stroke-width="1.6" stroke-dasharray="6,4"/><text x="550" y="630" text-anchor="middle" fill="#888">UC14 Registar contacto com encarregado</text>
-<ellipse cx="550" cy="668" rx="215" ry="17" fill="#f4f4f4" stroke="#888" stroke-width="1.6" stroke-dasharray="6,4"/><text x="550" y="672" text-anchor="middle" fill="#888">UC15 Resumo de ocorrências por turma</text>
+<ellipse cx="550" cy="584" rx="215" ry="17" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="550" y="588" text-anchor="middle" fill="#222">UC13 Registar encarregado</text>
+<ellipse cx="550" cy="626" rx="215" ry="17" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="550" y="630" text-anchor="middle" fill="#222">UC14 Registar contacto com encarregado</text>
+<ellipse cx="550" cy="668" rx="215" ry="17" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="550" y="672" text-anchor="middle" fill="#222">UC15 Resumo de ocorrências por turma</text>
 <ellipse cx="550" cy="710" rx="215" ry="17" fill="#f4f4f4" stroke="#888" stroke-width="1.6" stroke-dasharray="6,4"/><text x="550" y="714" text-anchor="middle" fill="#888">UC16 Gerir utilizadores e permissões</text>
-<ellipse cx="550" cy="752" rx="215" ry="17" fill="#f4f4f4" stroke="#888" stroke-width="1.6" stroke-dasharray="6,4"/><text x="550" y="756" text-anchor="middle" fill="#888">UC17 Agendar reunião</text>
+<ellipse cx="550" cy="752" rx="215" ry="17" fill="#eef4ff" stroke="#222" stroke-width="1.6"/><text x="550" y="756" text-anchor="middle" fill="#222">UC17 Agendar reunião</text>
 <ellipse cx="550" cy="794" rx="215" ry="17" fill="#f4f4f4" stroke="#888" stroke-width="1.6" stroke-dasharray="6,4"/><text x="550" y="798" text-anchor="middle" fill="#888">UC18 Enviar lembretes e notificações</text>
 <g stroke="#222" stroke-width="2" fill="none"><circle cx="110" cy="390" r="10"/><line x1="110" y1="400" x2="110" y2="430"/><line x1="94" y1="408" x2="126" y2="408"/><line x1="110" y1="430" x2="96" y2="452"/><line x1="110" y1="430" x2="124" y2="452"/></g><text x="110" y="470" text-anchor="middle" font-weight="bold">Coordenador de Turno</text>
 <g stroke="#222" stroke-width="2" fill="none"><circle cx="990" cy="270" r="10"/><line x1="990" y1="280" x2="990" y2="310"/><line x1="974" y1="288" x2="1006" y2="288"/><line x1="990" y1="310" x2="976" y2="332"/><line x1="990" y1="310" x2="1004" y2="332"/></g><text x="990" y="350" text-anchor="middle" font-weight="bold">Direcção</text>

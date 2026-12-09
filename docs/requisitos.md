@@ -29,7 +29,7 @@ Este documento segue os passos do Lab #03 («Requisitos e casos de uso»), aplic
 - **Produto mínimo:** os cinco módulos obrigatórios.
 - **Restrições** do enunciado (tecnologias, execução local, dados fictícios).
 
-**Estado:** *Sprint 2* e *Sprint 3* = já implementado no código; *Previsto* = ainda não implementado.
+**Estado:** *Sprint 2*, *Sprint 3* e *Sprint 4* = já implementado no código; *Previsto* = ainda não implementado.
 
 ---
 
@@ -51,11 +51,11 @@ Este documento segue os passos do Lab #03 («Requisitos e casos de uso»), aplic
 | RF12 | O sistema deve permitir que o coordenador de turno acompanhe o cumprimento de uma medida, alterando o seu estado. | Pedido «Acompanhar o cumprimento das medidas»; C2 | Sprint 3 |
 | RF13 | O sistema deve permitir que o coordenador de turno e a direcção consultem o histórico de um aluno (ocorrências e medidas). | Pedido «Consultar o histórico individual dos alunos»; produto mínimo, módulo 5 | Sprint 3 |
 | RF14 | O sistema deve permitir que o coordenador de turno e a direcção consultem um painel com os totais e as medidas com prazo ultrapassado. | Pedido «Gerar relatórios e indicadores» (parte) | Sprint 2 e 3 |
-| RF15 | O sistema deve permitir que o coordenador de turno registe encarregados de educação e os associe aos alunos. | Pedido «Registar e associar encarregados de educação» | Previsto |
-| RF16 | O sistema deve permitir que o coordenador de turno registe os contactos feitos com um encarregado, com data, meio e resumo. | Pedido «Registar contactos com encarregados»; C2 | Previsto |
-| RF17 | O sistema deve permitir que a direcção e o coordenador de turno consultem um resumo das ocorrências por turma. | Pedido «Gerar relatórios e indicadores»; C3 | Previsto |
+| RF15 | O sistema deve permitir que o coordenador de turno registe encarregados de educação e os associe aos alunos. | Pedido «Registar e associar encarregados de educação» | Feito (Sprint 4) |
+| RF16 | O sistema deve permitir que o coordenador de turno registe os contactos feitos com um encarregado, com data, meio e resumo. | Pedido «Registar contactos com encarregados»; C2 | Feito (Sprint 4) |
+| RF17 | O sistema deve permitir que a direcção e o coordenador de turno consultem um resumo das ocorrências por turma. | Pedido «Gerar relatórios e indicadores»; C3 | Feito (Sprint 4) |
 | RF18 | O sistema deve permitir que o administrador crie utilizadores e atribua perfis. | Pedido «Gerir utilizadores e permissões» | Previsto |
-| RF19 | O sistema deve permitir que o coordenador de turno agende reuniões de acompanhamento, com data, hora, participantes e motivo, e consulte as reuniões agendadas. | Pedido «Agendar reuniões»; contextualização: «a organização de reuniões» | Previsto |
+| RF19 | O sistema deve permitir que o coordenador de turno agende reuniões de acompanhamento, com data, hora, participantes e motivo, e consulte as reuniões agendadas. | Pedido «Agendar reuniões»; contextualização: «a organização de reuniões» | Feito (Sprint 4) |
 | RF20 | O sistema deve mostrar ao coordenador de turno lembretes e notificações dos prazos das medidas e das reuniões agendadas. | Pedido «Enviar notificações e lembretes» | Previsto |
 
 **O que ficou de fora de propósito**, porque acontece fora do sistema: o professor e o funcionário assistirem à discussão, o coordenador telefonar ao encarregado e o aluno cumprir a medida. O que fica no sistema é o **registo** de cada uma destas coisas.
@@ -114,7 +114,7 @@ A coluna «Origem» é honesta: «Enunciado» quer dizer que vem do texto; «Ass
 | Actor | Tipo | O que quer fazer com o sistema |
 |---|---|---|
 | Coordenador de Turno | Humano | Registar e alterar turmas, alunos, ocorrências e medidas; acompanhar o cumprimento das medidas; consultar ocorrências, histórico e indicadores. |
-| Direcção | Humano | Consultar ocorrências, o histórico dos alunos e os indicadores; consultar o resumo por turma (previsto). |
+| Direcção | Humano | Consultar ocorrências, o histórico dos alunos e os indicadores; consultar o resumo por turma. |
 | Administrador | Humano | Criar utilizadores e atribuir perfis (previsto). |
 | Tempo | Não humano | Disparar, sozinho e todos os dias, a verificação dos prazos das medidas e das reuniões, para gerar os lembretes (previsto). |
 
@@ -153,11 +153,11 @@ Cada caso de uso é um objectivo que o actor quer atingir, do princípio ao fim.
 | UC10 | Acompanhar cumprimento da medida | Coordenador de Turno | RF12, RN09 |
 | UC11 | Consultar histórico do aluno | Coordenador de Turno, Direcção | RF13 |
 | UC12 | Consultar painel de indicadores | Coordenador de Turno, Direcção | RF14, RN10 |
-| UC13 | Registar encarregado de educação *(previsto)* | Coordenador de Turno | RF15 |
-| UC14 | Registar contacto com encarregado *(previsto)* | Coordenador de Turno | RF16 |
-| UC15 | Consultar resumo de ocorrências por turma *(previsto)* | Direcção, Coordenador de Turno | RF17 |
+| UC13 | Registar encarregado de educação | Coordenador de Turno | RF15 |
+| UC14 | Registar contacto com encarregado | Coordenador de Turno | RF16 |
+| UC15 | Consultar resumo de ocorrências por turma | Direcção, Coordenador de Turno | RF17 |
 | UC16 | Gerir utilizadores e permissões *(previsto)* | Administrador | RF18 |
-| UC17 | Agendar reunião *(previsto)* | Coordenador de Turno | RF19, RN14 |
+| UC17 | Agendar reunião | Coordenador de Turno | RF19, RN14 |
 | UC18 | Enviar lembretes e notificações *(previsto)* | Tempo (principal); Coordenador de Turno (secundário) | RF20, RN10, RN15 |
 
 O RF01 (iniciar e terminar sessão) e o RF02 (perfis) não geram casos de uso próprios: são a condição para todos os outros, e o RNF07 e o RN11 aplicam-se a todos.
@@ -182,22 +182,22 @@ Nenhum pedido foi rejeitado: todos estão tratados.
 | 1 | Gerir utilizadores e permissões | RF01, RF02 (perfis); RF18 | UC16 | Parcial: perfis feitos, ecrã de utilizadores previsto |
 | 2 | Gerir turnos, cursos, classes e turmas | RF03 | UC01, UC02 | Parcial: turno em lista fixa; curso e classe como texto |
 | 3 | Registar e consultar alunos | RF04, RF05 | UC03, UC04, UC05 | Feito |
-| 4 | Registar e associar encarregados de educação | RF15 | UC13 | Previsto |
+| 4 | Registar e associar encarregados de educação | RF15 | UC13 | Feito (Sprint 4) |
 | 5 | Registar ocorrências escolares | RF06, RF09 | UC06, UC07 | Feito |
 | 6 | Associar vários alunos a uma ocorrência | RF07 | UC06 | Feito |
 | 7 | Descrever detalhadamente os acontecimentos | RF06 | UC06 | Feito |
 | 8 | Registar testemunhas e intervenientes | RF08 | UC06 | Feito |
 | 9 | Registar medidas e decisões | RF11 | UC09 | Feito |
 | 10 | Acompanhar o cumprimento das medidas | RF12 | UC10 | Feito |
-| 11 | Registar contactos com encarregados | RF16 | UC14 | Previsto |
-| 12 | Agendar reuniões | RF19 | UC17 | Previsto |
+| 11 | Registar contactos com encarregados | RF16 | UC14 | Feito (Sprint 4) |
+| 12 | Agendar reuniões | RF19 | UC17 | Feito (Sprint 4) |
 | 13 | Enviar notificações e lembretes | RF20 | UC18 | Previsto |
 | 14 | Consultar o histórico individual dos alunos | RF13 | UC11 | Feito |
-| 15 | Gerar relatórios e indicadores | RF14 (painel); RF17 (por turma) | UC12; UC15 | Parcial: painel feito, resumo por turma previsto |
+| 15 | Gerar relatórios e indicadores | RF14 (painel); RF17 (por turma) | UC12; UC15 | Feito (painel e resumo por turma) |
 
-**Cenários:** C1 está coberto. C2 precisa de UC13 e UC14. C3 precisa de UC15.
+**Cenários:** C1, C2 (UC13 e UC14) e C3 (UC15) estão cobertos desde a Sprint 4.
 
-### Ordem dos pedidos por desenvolver
+### Ordem dos pedidos (1 a 3 feitos na Sprint 4; 4 e 5 por desenvolver)
 
 | Ordem | Pedido | Justificação |
 |---|---|---|
@@ -297,6 +297,9 @@ O diagrama usa só actores, casos de uso, fronteira do sistema e associações. 
 | RF03 a RF05, RF13, RF14 | `caderneta/escola.py` |
 | RF06 a RF10 | `caderneta/ocorrencias.py` |
 | RF11, RF12 | `caderneta/medidas.py` |
+| RF15, RF16 | `caderneta/encarregados.py` |
+| RF17 | `caderneta/resumo.py` |
+| RF19, RN14 | `caderneta/reunioes.py` |
 | Modelo de dados | `caderneta/schema.sql` |
 | RNF01 a RNF05 | `caderneta/templates/`, `caderneta/static/style.css` |
 | Verificação | `tests/` |

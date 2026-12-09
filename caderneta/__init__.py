@@ -19,12 +19,15 @@ def create_app(config=None):
         app.config.update(config)
     os.makedirs(app.instance_path, exist_ok=True)
 
-    from . import auth, db, escola, medidas, ocorrencias
+    from . import auth, db, encarregados, escola, medidas, ocorrencias, reunioes, resumo
     db.init_app(app)
     app.register_blueprint(auth.bp)
     app.register_blueprint(escola.bp)
     app.register_blueprint(ocorrencias.bp)
     app.register_blueprint(medidas.bp)
+    app.register_blueprint(encarregados.bp)
+    app.register_blueprint(reunioes.bp)
+    app.register_blueprint(resumo.bp)
 
     @app.before_request
     def proteger_csrf():

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import resumo_erros, erro_campo, invalido, caixas_alunos %}
+{% block titulo %}Agendar reunião{% endblock %}
+{% block conteudo %}
+<h1>Agendar reunião</h1>
+{{ resumo_erros(erros) }}
+<form method="post" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="data">Data</label>
+    {{ erro_campo(erros, 'data') }}
+    <input id="data" name="data" type="date" min="{{ hoje }}" value="{{ v.data }}" required{{ invalido(erros, 'data') }}></div>
+  <div class="campo"><label for="hora">Hora</label>
+    {{ erro_campo(erros, 'hora') }}
+    <input id="hora" name="hora" type="time" value="{{ v.hora }}" required{{ invalido(erros, 'hora') }}></div>
+  <div class="campo"><label for="local">Local (opcional)</label>
+    {{ erro_campo(erros, 'local') }}
+    <input id="local" name="local" value="{{ v.local }}" maxlength="80"{{ invalido(erros, 'local') }}></div>
+  <div class="campo"><label for="motivo">Motivo</label>
+    {{ erro_campo(erros, 'motivo') }}
+    <textarea id="motivo" name="motivo" rows="3" maxlength="500" required{{ invalido(erros, 'motivo') }}>{{ v.motivo }}</textarea></div>
+  <fieldset class="grupo" id="participantes" tabindex="-1">
+    <legend>Participantes</legend>
+    {{ erro_campo(erros, 'participantes') }}
+    <fieldset class="subgrupo"><legend>Encarregados de educação</legend>
+      <ul class="caixas">{% for e in encs %}
+        <li><input type="checkbox" id="enc-{{ e.id }}" name="encarregados" value="{{ e.id }}" {{ 'checked' if e.id in enc_ids }}>
+            <label for="enc-{{ e.id }}">{{ e.nome }}</label></li>
+      {% else %}<li>Ainda não há encarregados registados.</li>{% endfor %}</ul>
+    </fieldset>
+  </fieldset>
+  {{ caixas_alunos('alunos', grupos, aluno_ids, [], 'Alunos', 'Escolha os alunos que participam, se for o caso.') }}
+  <button type="submit" class="botao">Agendar</button>
+  <a href="{{ url_for('reunioes.listar') }}">Cancelar</a>
+</form>
+{% endblock %}

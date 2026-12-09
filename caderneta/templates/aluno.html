@@ -34,4 +34,17 @@
   {% endfor %}</tbody>
 </table></div>
 {% else %}<p>Este aluno não tem medidas registadas.</p>{% endif %}
+
+<h2>Encarregados e contactos</h2>
+{% if encarregados %}
+<ul>{% for e in encarregados %}<li><a href="{{ url_for('encarregados.ficha', enc_id=e.id) }}">{{ e.nome }}</a>, telefone {{ e.telefone }}</li>{% endfor %}</ul>
+{% else %}<p>Este aluno não tem encarregado associado.</p>{% endif %}
+{% if pode_escrever %}<p><a class="botao botao-secundario" href="{{ url_for('encarregados.contacto_novo', aluno_id=a.id) }}">Registar contacto</a></p>{% endif %}
+{% if contactos %}
+<div class="tabela-rolavel"><table>
+  <caption class="so-leitor">Contactos com os encarregados</caption>
+  <thead><tr><th scope="col">Data</th><th scope="col">Encarregado</th><th scope="col">Meio</th><th scope="col">Resumo</th></tr></thead>
+  <tbody>{% for c in contactos %}<tr><td>{{ c.data|data_pt }}</td><td>{{ c.encarregado }}</td><td>{{ c.meio }}</td><td>{{ c.resumo }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p>Ainda não há contactos registados.</p>{% endif %}
 {% endblock %}

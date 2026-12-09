@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import resumo_erros, erro_campo, invalido %}
+{% block titulo %}Registar contacto{% endblock %}
+{% block conteudo %}
+<h1>Registar contacto com encarregado</h1>
+<p>Aluno: <strong>{{ aluno.nome }}</strong></p>
+{% if not encs %}
+<p>Este aluno ainda não tem encarregado associado. <a href="{{ url_for('encarregados.novo') }}">Registe um encarregado</a> primeiro.</p>
+{% else %}
+{{ resumo_erros(erros) }}
+<form method="post" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="encarregado_id">Encarregado</label>
+    {{ erro_campo(erros, 'encarregado_id') }}
+    <select id="encarregado_id" name="encarregado_id" required{{ invalido(erros, 'encarregado_id') }}>
+      <option value="">Escolha o encarregado</option>
+      {% for e in encs %}<option value="{{ e.id }}" {{ 'selected' if v.encarregado_id == e.id|string }}>{{ e.nome }}</option>{% endfor %}
+    </select></div>
+  <div class="campo"><label for="data">Data do contacto</label>
+    {{ erro_campo(erros, 'data') }}
+    <input id="data" name="data" type="date" max="{{ hoje }}" value="{{ v.data }}" required{{ invalido(erros, 'data') }}></div>
+  <div class="campo"><label for="meio">Meio</label>
+    {{ erro_campo(erros, 'meio') }}
+    <select id="meio" name="meio" required{{ invalido(erros, 'meio') }}>
+      <option value="">Escolha o meio</option>
+      {% for m in meios %}<option value="{{ m }}" {{ 'selected' if v.meio == m }}>{{ m }}</option>{% endfor %}
+    </select></div>
+  <div class="campo"><label for="resumo">Resumo do contacto</label>
+    {{ erro_campo(erros, 'resumo') }}
+    <textarea id="resumo" name="resumo" rows="4" maxlength="1000" required{{ invalido(erros, 'resumo') }}>{{ v.resumo }}</textarea></div>
+  <button type="submit" class="botao">Guardar contacto</button>
+  <a href="{{ url_for('escola.aluno', aluno_id=aluno.id) }}">Cancelar</a>
+</form>
+{% endif %}
+{% endblock %}

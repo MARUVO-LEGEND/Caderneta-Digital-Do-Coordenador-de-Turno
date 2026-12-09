@@ -200,7 +200,14 @@ def aluno(aluno_id):
         "JOIN ocorrencia o ON o.id = m.ocorrencia_id WHERE m.aluno_id = ? "
         "ORDER BY m.data_decisao DESC, m.id DESC", (aluno_id,)
     ).fetchall()
-    return render_template("aluno.html", a=ficha, ocorrencias=ocorrencias, medidas=medidas)
+    encarregados = db.execute(
+        "SELECT e.id, e.nome, e.telefone FROM aluno_encarregado ae JOIN encarregado e ON e.id = ae.encarregado_id "
+        "WHERE ae.aluno_id = ? ORDER BY e.nome", (aluno_id,)).fetchall()
+    contactos = db.execute(
+        "SELECT c.data, c.meio, c.resumo, e.nome AS encarregado FROM contacto c JOIN encarregado e ON e.id = c.encarregado_id "
+        "WHERE c.aluno_id = ? ORDER BY c.data DESC, c.id DESC", (aluno_id,)).fetchall()
+    return render_template("aluno.html", a=ficha, ocorrencias=ocorrencias, medidas=medidas,
+                           encarregados=encarregados, contactos=contactos)
 
 
 def agrupar_alunos(db):

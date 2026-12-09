@@ -17,6 +17,9 @@
         <li><a href="{{ url_for('ocorrencias.listar') }}">Ocorrências</a></li>
         <li><a href="{{ url_for('escola.alunos') }}">Alunos</a></li>
         <li><a href="{{ url_for('escola.turmas') }}">Turmas</a></li>
+        <li><a href="{{ url_for('encarregados.listar') }}">Encarregados</a></li>
+        <li><a href="{{ url_for('reunioes.listar') }}">Reuniões</a></li>
+        <li><a href="{{ url_for('resumo.por_turma') }}">Resumo por turma</a></li>
       </ul>
     </nav>
     <form method="post" action="{{ url_for('auth.logout') }}" class="sessao">

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Reunião{% endblock %}
+{% block conteudo %}
+<h1>Reunião de {{ r.data|data_pt }} às {{ r.hora }}</h1>
+<p><strong>Estado:</strong> {{ estados[r.estado] }}{% if r.local %} · <strong>Local:</strong> {{ r.local }}{% endif %}</p>
+<h2>Motivo</h2><p>{{ r.motivo }}</p>
+<h2>Participantes</h2>
+<ul>
+  {% for e in encs %}<li>Encarregado: <a href="{{ url_for('encarregados.ficha', enc_id=e.id) }}">{{ e.nome }}</a></li>{% endfor %}
+  {% for a in alunos %}<li>Aluno: <a href="{{ url_for('escola.aluno', aluno_id=a.id) }}">{{ a.nome }}</a></li>{% endfor %}
+</ul>
+{% if pode_escrever %}
+<form method="post" action="{{ url_for('reunioes.estado', reuniao_id=r.id) }}" class="filtros">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="estado">Alterar estado</label>
+    <select id="estado" name="estado">{% for k, nome in estados.items() %}<option value="{{ k }}" {{ 'selected' if r.estado == k }}>{{ nome }}</option>{% endfor %}</select></div>
+  <button type="submit" class="botao botao-secundario">Guardar estado</button>
+</form>
+{% endif %}
+<p><a href="{{ url_for('reunioes.listar') }}">Voltar às reuniões</a></p>
+{% endblock %}

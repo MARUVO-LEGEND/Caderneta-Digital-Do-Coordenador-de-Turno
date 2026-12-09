@@ -25,7 +25,7 @@ Os três membros também desenvolvem. **Grupo:** G__ · **Turma:** M__
 ---
 
 Aplicação web responsiva (computador e telemóvel) para apoiar o coordenador de turno.
-Esta versão inclui a **Sprint 2** (autenticação por perfil; criar, editar, listar e pesquisar turmas e alunos) e a **Sprint 3** (ocorrências com vários alunos, testemunhas e intervenientes; medidas com estado de cumprimento), mais a ficha do aluno com histórico.
+Esta versão inclui a **Sprint 2** (autenticação por perfil; criar, editar, listar e pesquisar turmas e alunos) a **Sprint 3** (ocorrências com vários alunos, testemunhas e intervenientes; medidas com estado de cumprimento, mais a ficha do aluno com histórico) e a **Sprint 4** (encarregados de educação, contactos, reuniões e resumo de ocorrências por turma).
 
 > Todos os dados são **fictícios** (Lei n.º 22/11, de 17 de Junho).
 
@@ -62,6 +62,9 @@ Em produção ou publicação, defina a variável de ambiente `SECRET_KEY` com u
 | `caderneta/schema.sql` | Modelo de dados (issue S3-01) |
 | `caderneta/ocorrencias.py` | Ocorrências (S3-02, S3-05) |
 | `caderneta/medidas.py` | Medidas e estado de cumprimento (S3-04) |
+| `caderneta/encarregados.py` | Encarregados e contactos (S4-02, S4-03) |
+| `caderneta/reunioes.py` | Agendamento de reuniões (S4-05) |
+| `caderneta/resumo.py` | Resumo de ocorrências por turma (S4-04) |
 | `caderneta/escola.py` | Painel, turmas e alunos (criar, editar, pesquisar) e histórico do aluno (S2-04, S2-05) |
 | `caderneta/auth.py` | Início de sessão e acesso por perfil |
 | `caderneta/templates/`, `static/style.css` | Interface responsiva e acessível (S3-03) |
@@ -70,7 +73,7 @@ Em produção ou publicação, defina a variável de ambiente `SECRET_KEY` com u
 
 ### Modelo de dados (resumo)
 
-`utilizador`, `turma`, `aluno`, `ocorrencia`, `ocorrencia_aluno` (liga **vários alunos** a uma ocorrência, como envolvidos ou testemunhas), `ocorrencia_pessoa` (testemunhas e intervenientes que não são alunos) e `medida` (por aluno e ocorrência, com estado `por_cumprir`, `em_cumprimento` ou `cumprida`).
+`utilizador`, `turma`, `aluno`, `ocorrencia`, `ocorrencia_aluno` (liga **vários alunos** a uma ocorrência, como envolvidos ou testemunhas), `ocorrencia_pessoa` (testemunhas e intervenientes que não são alunos) `medida` (por aluno e ocorrência, com estado `por_cumprir`, `em_cumprimento` ou `cumprida`), `encarregado` e `aluno_encarregado` (um encarregado pode ter vários educandos e um aluno vários encarregados), `contacto` (contactos com encarregados) e `reuniao` com `reuniao_encarregado` e `reuniao_aluno` (participantes).
 
 ### Segurança
 
@@ -91,7 +94,10 @@ A base de dados é um ficheiro SQLite. Em plataformas como a Vercel o sistema de
 3. **Registar uma medida:** abra a ocorrência → *Registar medida*. Só pode escolher alunos envolvidos nessa ocorrência.
 4. **Acompanhar o cumprimento:** na ocorrência, altere o estado da medida (por cumprir, em cumprimento, cumprida).
 5. **Histórico do aluno:** *Alunos* → nome do aluno. Mostra as ocorrências e as medidas.
-6. **Painel inicial:** totais e medidas com prazo ultrapassado.
+6. **Encarregados:** *Encarregados* → *Registar encarregado*; escolha os educandos (um ou mais). Para registar um contacto, abra o aluno → *Registar contacto*.
+7. **Reuniões:** *Reuniões* → *Agendar reunião*; indique data (não pode ser passada), hora, motivo e participantes. Na reunião pode marcar «Realizada» ou «Cancelada».
+8. **Resumo por turma:** *Resumo por turma*; filtre por período. Mostra ocorrências e medidas por turma e por tipo (a direcção também o consulta).
+9. **Painel inicial:** totais e medidas com prazo ultrapassado.
 
 Acessibilidade: navegação só com teclado, ligação «Saltar para o conteúdo», etiquetas em todos os campos, mensagens de erro que explicam como corrigir (com ligação ao campo), contraste elevado e adaptação ao telemóvel.
 
@@ -101,6 +107,6 @@ Acessibilidade: navegação só com teclado, ligação «Saltar para o conteúdo
 python -m pytest -q
 ```
 
-Resultado da última execução: **36 testes, todos aprovados**. Cobrem (`tests/test_sprint2.py` e `tests/test_sprint3.py`): exigência de início de sessão, mensagem de erro no login, protecção CSRF, perfil de direcção só de consulta, registo de ocorrência com vários alunos, validações (data futura, hora, tipo, descrição, alunos), escape de HTML, edição, pesquisa, registo de medidas, mudança de estado, histórico do aluno, painel e redirecionamento seguro.
+Resultado da última execução: **53 testes, todos aprovados**. Cobrem (`tests/test_sprint2.py`, `test_sprint3.py` e `test_sprint4.py`): encarregados com vários educandos, contactos (data futura, encarregado de outro aluno), reuniões (data passada, hora inválida, sem participantes), resumo por turma e filtro de período, direcção só de consulta nos módulos novos, e ainda exigência de início de sessão, mensagem de erro no login, protecção CSRF, perfil de direcção só de consulta, registo de ocorrência com vários alunos, validações (data futura, hora, tipo, descrição, alunos), escape de HTML, edição, pesquisa, registo de medidas, mudança de estado, histórico do aluno, painel e redirecionamento seguro.
 
 Testes manuais ainda por fazer pelo grupo (registar no relatório): navegação só com teclado, ecrã de telemóvel e contraste.

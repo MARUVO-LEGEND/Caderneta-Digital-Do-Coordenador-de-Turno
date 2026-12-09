@@ -89,7 +89,7 @@ Como **coordenador de turno**, quero consultar o histórico individual de um alu
 
 ---
 
-## Parte C — Pedidos fora do produto mínimo (ordem justificada em `requisitos.md`)
+## Parte C — Pedidos fora do produto mínimo (C1 a C4 desenvolvidos na Sprint 4; C5 e C6 previstos para a Sprint 5, se houver tempo)
 
 Etiqueta `fora-do-minimo`. Ordem: 1) encarregados e contactos; 2) resumo de ocorrências por turma; 3) agendar reuniões; 4) lembretes e notificações (dentro da aplicação); 5) gestão de utilizadores pela interface.
 
