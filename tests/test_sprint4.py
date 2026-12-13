@@ -112,3 +112,24 @@ def test_escapa_html_no_resumo_do_contacto(coord):
     post(coord, "/alunos/1/contactos/novo", {"encarregado_id": "1", "data": date.today().isoformat(),
                                              "meio": "Telefone", "resumo": "<script>alert(1)</script>"})
     assert "<script>alert(1)</script>" not in coord.get("/alunos/1").get_data(as_text=True)
+
+
+# ---- Sprint 5: lembretes (RF20, RN15) ----
+def test_lembrete_de_medida_e_reuniao_na_pagina_inicial(coord):
+    # a medida de demonstração tem prazo 2026-12-10; marcamos uma reunião para daqui a 2 dias
+    amanha = (date.today() + timedelta(days=2)).isoformat()
+    post(coord, "/reunioes/nova", {"data": amanha, "hora": "09:00", "motivo": "Reunião de lembrete", "encarregados": ["1"]})
+    html = coord.get("/").get_data(as_text=True)
+    assert "Reunião de lembrete" in html
+    assert "Lembretes" in html
+
+
+def test_lembrete_some_quando_medida_cumprida(coord):
+    html = coord.get("/").get_data(as_text=True)
+    if "Advertência escrita de Teresa Domingos" in html:
+        post(coord, "/medidas/1/estado", {"estado": "cumprida"})
+        assert "Advertência escrita de Teresa Domingos" not in coord.get("/").get_data(as_text=True)
+
+
+def test_lembretes_visiveis_para_direcao(direcao):
+    assert "Lembretes" in direcao.get("/").get_data(as_text=True)

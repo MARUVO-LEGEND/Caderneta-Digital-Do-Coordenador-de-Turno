@@ -1,5 +1,5 @@
 """Painel inicial, turmas e alunos (base das Sprints 1 e 2) e ficha do aluno."""
-from datetime import date
+from datetime import date, timedelta
 from itertools import groupby
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
@@ -10,6 +10,7 @@ from .db import get_db
 bp = Blueprint("escola", __name__)
 
 TURNOS = ("Manhã", "Tarde", "Noite")
+ANTECEDENCIA_DIAS = 3
 
 
 @bp.route("/")
@@ -30,7 +31,17 @@ def index():
     recentes = db.execute(
         "SELECT id, data, tipo FROM ocorrencia ORDER BY data DESC, id DESC LIMIT 5"
     ).fetchall()
-    return render_template("index.html", resumo=resumo, recentes=recentes)
+    # Lembretes (RF20, RN15): avisa com ANTECEDENCIA_DIAS de antecedência, e mantém o aviso se o prazo já passou
+    limite = (date.today() + timedelta(days=ANTECEDENCIA_DIAS)).isoformat()
+    lembrete_medidas = db.execute(
+        "SELECT m.id, m.tipo, m.prazo, m.ocorrencia_id, a.nome AS aluno FROM medida m JOIN aluno a ON a.id = m.aluno_id "
+        "WHERE m.estado != 'cumprida' AND m.prazo IS NOT NULL AND m.prazo <= ? ORDER BY m.prazo", (limite,)).fetchall()
+    lembrete_reunioes = db.execute(
+        "SELECT id, data, hora, motivo FROM reuniao WHERE estado = 'agendada' AND data >= ? AND data <= ? "
+        "ORDER BY data, hora", (hoje, limite)).fetchall()
+    return render_template("index.html", resumo=resumo, recentes=recentes, hoje_iso=hoje,
+                           lembrete_medidas=lembrete_medidas, lembrete_reunioes=lembrete_reunioes,
+                           dias=ANTECEDENCIA_DIAS)
 
 
 def _ler_turma(form):

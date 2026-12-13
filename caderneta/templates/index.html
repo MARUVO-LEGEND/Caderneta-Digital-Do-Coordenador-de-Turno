@@ -3,6 +3,17 @@
 {% block titulo %}Início{% endblock %}
 {% block conteudo %}
 <h1>Início</h1>
+<section aria-labelledby="h-lembretes">
+  <h2 id="h-lembretes">Lembretes</h2>
+  {% if lembrete_medidas or lembrete_reunioes %}
+  <ul>
+    {% for m in lembrete_medidas %}<li>{{ 'Prazo ultrapassado' if m.prazo < hoje_iso else 'Prazo a terminar' }} ({{ m.prazo|data_pt }}):
+      <a href="{{ url_for('ocorrencias.detalhe', oc_id=m.ocorrencia_id) }}">{{ m.tipo }} de {{ m.aluno }}</a></li>{% endfor %}
+    {% for r in lembrete_reunioes %}<li>Reunião em {{ r.data|data_pt }} às {{ r.hora }}:
+      <a href="{{ url_for('reunioes.detalhe', reuniao_id=r.id) }}">{{ r.motivo|truncate(60) }}</a></li>{% endfor %}
+  </ul>
+  {% else %}<p>Não há prazos nem reuniões nos próximos {{ dias }} dias.</p>{% endif %}
+</section>
 <section aria-labelledby="h-indicadores">
   <h2 id="h-indicadores">Indicadores</h2>
   <ul class="cartoes">

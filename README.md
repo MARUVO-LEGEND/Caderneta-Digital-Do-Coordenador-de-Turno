@@ -25,7 +25,7 @@ Os três membros também desenvolvem. **Grupo:** G__ · **Turma:** M__
 ---
 
 Aplicação web responsiva (computador e telemóvel) para apoiar o coordenador de turno.
-Esta versão inclui a **Sprint 2** (autenticação por perfil; criar, editar, listar e pesquisar turmas e alunos) a **Sprint 3** (ocorrências com vários alunos, testemunhas e intervenientes; medidas com estado de cumprimento, mais a ficha do aluno com histórico) e a **Sprint 4** (encarregados de educação, contactos, reuniões e resumo de ocorrências por turma).
+Esta versão inclui a **Sprint 2** (autenticação por perfil; criar, editar, listar e pesquisar turmas e alunos) a **Sprint 3** (ocorrências com vários alunos, testemunhas e intervenientes; medidas com estado de cumprimento, mais a ficha do aluno com histórico) a **Sprint 4** (encarregados de educação, contactos, reuniões e resumo de ocorrências por turma) e a **Sprint 5** (lembretes na página inicial). A gestão de utilizadores pela interface (RF18) não foi desenvolvida: os perfis vêm dos dados de demonstração.
 
 > Todos os dados são **fictícios** (Lei n.º 22/11, de 17 de Junho).
 
@@ -97,7 +97,7 @@ A base de dados é um ficheiro SQLite. Em plataformas como a Vercel o sistema de
 6. **Encarregados:** *Encarregados* → *Registar encarregado*; escolha os educandos (um ou mais). Para registar um contacto, abra o aluno → *Registar contacto*.
 7. **Reuniões:** *Reuniões* → *Agendar reunião*; indique data (não pode ser passada), hora, motivo e participantes. Na reunião pode marcar «Realizada» ou «Cancelada».
 8. **Resumo por turma:** *Resumo por turma*; filtre por período. Mostra ocorrências e medidas por turma e por tipo (a direcção também o consulta).
-9. **Painel inicial:** totais e medidas com prazo ultrapassado.
+9. **Lembretes e painel inicial:** ao entrar, a página inicial mostra os lembretes (medidas com prazo a terminar nos próximos 3 dias ou já ultrapassado, e reuniões dos próximos 3 dias), os totais e as ocorrências recentes.
 
 Acessibilidade: navegação só com teclado, ligação «Saltar para o conteúdo», etiquetas em todos os campos, mensagens de erro que explicam como corrigir (com ligação ao campo), contraste elevado e adaptação ao telemóvel.
 
@@ -107,6 +107,6 @@ Acessibilidade: navegação só com teclado, ligação «Saltar para o conteúdo
 python -m pytest -q
 ```
 
-Resultado da última execução: **53 testes, todos aprovados**. Cobrem (`tests/test_sprint2.py`, `test_sprint3.py` e `test_sprint4.py`): encarregados com vários educandos, contactos (data futura, encarregado de outro aluno), reuniões (data passada, hora inválida, sem participantes), resumo por turma e filtro de período, direcção só de consulta nos módulos novos, e ainda exigência de início de sessão, mensagem de erro no login, protecção CSRF, perfil de direcção só de consulta, registo de ocorrência com vários alunos, validações (data futura, hora, tipo, descrição, alunos), escape de HTML, edição, pesquisa, registo de medidas, mudança de estado, histórico do aluno, painel e redirecionamento seguro.
+Resultado da última execução: **56 testes, todos aprovados**. Cobrem (`tests/test_sprint2.py`, `test_sprint3.py` e `test_sprint4.py`): encarregados com vários educandos, contactos (data futura, encarregado de outro aluno), reuniões (data passada, hora inválida, sem participantes), resumo por turma e filtro de período, direcção só de consulta nos módulos novos, e ainda exigência de início de sessão, mensagem de erro no login, protecção CSRF, perfil de direcção só de consulta, registo de ocorrência com vários alunos, validações (data futura, hora, tipo, descrição, alunos), escape de HTML, edição, pesquisa, registo de medidas, mudança de estado, histórico do aluno, painel e redirecionamento seguro.
 
 Testes manuais ainda por fazer pelo grupo (registar no relatório): navegação só com teclado, ecrã de telemóvel e contraste.
