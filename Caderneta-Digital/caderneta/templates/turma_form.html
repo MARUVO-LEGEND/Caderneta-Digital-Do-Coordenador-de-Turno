@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import resumo_erros, campos_turma %}
+{% block titulo %}Editar turma{% endblock %}
+{% block conteudo %}
+<h1>Editar turma {{ turma.nome }}</h1>
+{{ resumo_erros(erros) }}
+<form method="post" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {{ campos_turma(v, erros, turnos) }}
+  <button type="submit" class="botao">Guardar alterações</button>
+  <a href="{{ url_for('escola.turmas') }}">Cancelar</a>
+</form>
+{% endblock %}

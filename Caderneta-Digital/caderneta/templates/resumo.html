@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Resumo por turma{% endblock %}
+{% block conteudo %}
+<h1>Resumo de ocorrências por turma</h1>
+<form method="get" class="filtros" aria-label="Filtrar por período">
+  <div class="campo"><label for="de">De</label><input id="de" name="de" type="date" value="{{ de }}"></div>
+  <div class="campo"><label for="ate">Até</label><input id="ate" name="ate" type="date" value="{{ ate }}"></div>
+  <button type="submit" class="botao botao-secundario">Filtrar</button>
+</form>
+{% if erro %}<div class="alerta alerta-erro" role="alert"><p>{{ erro }}</p></div>{% endif %}
+<p class="ajuda">Conta as ocorrências em que há alunos da turma como envolvidos. Uma ocorrência conta uma vez por turma.</p>
+<div class="tabela-rolavel"><table>
+  <caption class="so-leitor">Ocorrências e medidas por turma</caption>
+  <thead><tr><th scope="col">Turma</th><th scope="col">Turno</th><th scope="col">Alunos</th><th scope="col">Ocorrências</th><th scope="col">Medidas</th></tr></thead>
+  <tbody>{% for l in linhas %}<tr><th scope="row">{{ l.nome }}</th><td>{{ l.turno }}</td><td>{{ l.alunos }}</td><td>{{ l.ocorrencias }}</td><td>{{ l.medidas }}</td></tr>
+  {% else %}<tr><td colspan="5">Sem turmas.</td></tr>{% endfor %}</tbody>
+</table></div>
+<h2>Por tipo de ocorrência</h2>
+{% if tipos %}
+<div class="tabela-rolavel"><table>
+  <caption class="so-leitor">Ocorrências por turma e por tipo</caption>
+  <thead><tr><th scope="col">Turma</th><th scope="col">Tipo</th><th scope="col">Ocorrências</th></tr></thead>
+  <tbody>{% for t in tipos %}<tr><th scope="row">{{ t.turma }}</th><td>{{ t.tipo }}</td><td>{{ t.n }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p>Não há ocorrências no período escolhido.</p>{% endif %}
+{% endblock %}

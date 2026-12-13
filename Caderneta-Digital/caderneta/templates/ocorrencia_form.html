@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_macros.html" import resumo_erros, erro_campo, invalido, caixas_alunos %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block conteudo %}
+<h1>{{ titulo }}</h1>
+<p class="ajuda">Todos os campos são obrigatórios, excepto a hora, o local e as pessoas. Use apenas dados fictícios.</p>
+{{ resumo_erros(erros) }}
+<form method="post" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <div class="linha">
+    <div class="campo"><label for="data">Data da ocorrência</label>
+      {{ erro_campo(erros, 'data') }}
+      <input type="date" id="data" name="data" value="{{ v.data }}" max="{{ hoje }}" required{{ invalido(erros, 'data') }}></div>
+    <div class="campo"><label for="hora">Hora (opcional)</label>
+      {{ erro_campo(erros, 'hora') }}
+      <input type="time" id="hora" name="hora" value="{{ v.hora }}"{{ invalido(erros, 'hora') }}></div>
+  </div>
+
+  <div class="campo"><label for="tipo">Tipo de ocorrência</label>
+    {{ erro_campo(erros, 'tipo') }}
+    <select id="tipo" name="tipo" required{{ invalido(erros, 'tipo') }}>
+      <option value="">Escolha o tipo</option>
+      {% for t in tipos %}<option value="{{ t }}" {{ 'selected' if v.tipo == t }}>{{ t }}</option>{% endfor %}
+    </select></div>
+
+  <div class="campo"><label for="local">Local (opcional)</label>
+    {{ erro_campo(erros, 'local') }}
+    <input id="local" name="local" value="{{ v.local }}" maxlength="100"{{ invalido(erros, 'local') }}></div>
+
+  <div class="campo"><label for="descricao">Descrição detalhada do que aconteceu</label>
+    {{ erro_campo(erros, 'descricao') }}
+    <textarea id="descricao" name="descricao" rows="6" maxlength="4000" required{{ invalido(erros, 'descricao') }}>{{ v.descricao }}</textarea></div>
+
+  {{ caixas_alunos('envolvidos', grupos, v.envolvidos, erros, 'Alunos envolvidos (pelo menos um)',
+                   'Pode seleccionar vários alunos, mesmo de turmas diferentes.') }}
+  {{ caixas_alunos('alunos_testemunhas', grupos, v.alunos_testemunhas, erros, 'Alunos que foram testemunhas (opcional)',
+                   'Um aluno não pode ser envolvido e testemunha ao mesmo tempo.') }}
+
+  <div class="campo"><label for="testemunhas">Outras testemunhas (opcional)</label>
+    <p class="ajuda" id="aj-testemunhas">Uma pessoa por linha, no formato «Nome; Função». Exemplo: Prof. Demo Silva; Professor.</p>
+    {{ erro_campo(erros, 'testemunhas') }}
+    <textarea id="testemunhas" name="testemunhas" rows="3" aria-describedby="aj-testemunhas"{{ invalido(erros, 'testemunhas') }}>{{ v.testemunhas }}</textarea></div>
+
+  <div class="campo"><label for="intervenientes">Intervenientes que não são alunos (opcional)</label>
+    <p class="ajuda" id="aj-intervenientes">Uma pessoa por linha, no formato «Nome; Função».</p>
+    {{ erro_campo(erros, 'intervenientes') }}
+    <textarea id="intervenientes" name="intervenientes" rows="3" aria-describedby="aj-intervenientes"{{ invalido(erros, 'intervenientes') }}>{{ v.intervenientes }}</textarea></div>
+
+  <button type="submit" class="botao">Guardar ocorrência</button>
+  <a href="{{ url_for('ocorrencias.listar') }}">Cancelar</a>
+</form>
+{% endblock %}

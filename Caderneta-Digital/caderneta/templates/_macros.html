@@ -1,0 +1,56 @@
+{% macro resumo_erros(erros) %}
+{% if erros %}
+<div class="alerta alerta-erro" role="alert" id="resumo-erros">
+  <p><strong>Há {{ erros|length }} {{ 'problema' if erros|length == 1 else 'problemas' }} a corrigir:</strong></p>
+  <ul>{% for campo, msg in erros %}<li><a href="#{{ campo }}">{{ msg }}</a></li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro erro_campo(erros, campo) %}{% for c, msg in erros if c == campo %}<p class="erro-campo" id="erro-{{ campo }}">{{ msg }}</p>{% endfor %}{% endmacro %}
+
+{% macro invalido(erros, campo) %}{% if erros|selectattr('0', 'equalto', campo)|list|length %} aria-invalid="true" aria-describedby="erro-{{ campo }}"{% endif %}{% endmacro %}
+
+{% macro caixas_alunos(campo, grupos, seleccionados, erros, legenda, ajuda) %}
+<fieldset class="grupo" id="{{ campo }}" tabindex="-1">
+  <legend>{{ legenda }}</legend>
+  <p class="ajuda">{{ ajuda }}</p>
+  {{ erro_campo(erros, campo) }}
+  {% for titulo, itens in grupos %}
+  <fieldset class="subgrupo">
+    <legend>{{ titulo }}</legend>
+    <ul class="caixas">
+      {% for a in itens %}
+      <li>
+        <input type="checkbox" id="{{ campo }}-{{ a.id }}" name="{{ campo }}" value="{{ a.id }}"
+               {% if a.id in seleccionados %}checked{% endif %}>
+        <label for="{{ campo }}-{{ a.id }}">{{ a.nome }} <span class="suave">(n.º {{ a.numero }})</span></label>
+      </li>
+      {% endfor %}
+    </ul>
+  </fieldset>
+  {% else %}
+  <p>Ainda não existem alunos. <a href="{{ url_for('escola.aluno_novo') }}">Registe um aluno</a> primeiro.</p>
+  {% endfor %}
+</fieldset>
+{% endmacro %}
+
+{% macro estado_etiqueta(estado, estados) %}<span class="etiqueta etiqueta-{{ estado }}">{{ estados[estado] }}</span>{% endmacro %}
+
+{% macro campos_turma(v, erros, turnos) %}
+<div class="campo"><label for="nome">Nome da turma</label>
+  {{ erro_campo(erros, 'nome') }}
+  <input id="nome" name="nome" value="{{ v.nome }}" maxlength="30" required{{ invalido(erros, 'nome') }}></div>
+<div class="campo"><label for="turno">Turno</label>
+  {{ erro_campo(erros, 'turno') }}
+  <select id="turno" name="turno" required{{ invalido(erros, 'turno') }}>
+    <option value="">Escolha o turno</option>
+    {% for t in turnos %}<option value="{{ t }}" {{ 'selected' if v.turno == t }}>{{ t }}</option>{% endfor %}
+  </select></div>
+<div class="campo"><label for="curso">Curso</label>
+  {{ erro_campo(erros, 'curso') }}
+  <input id="curso" name="curso" value="{{ v.curso }}" maxlength="80" required{{ invalido(erros, 'curso') }}></div>
+<div class="campo"><label for="classe">Classe</label>
+  {{ erro_campo(erros, 'classe') }}
+  <input id="classe" name="classe" value="{{ v.classe }}" maxlength="20" placeholder="por exemplo, 10.ª" required{{ invalido(erros, 'classe') }}></div>
+{% endmacro %}

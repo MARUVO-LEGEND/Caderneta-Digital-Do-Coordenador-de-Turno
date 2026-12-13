@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}{{ e.nome }}{% endblock %}
+{% block conteudo %}
+<h1>{{ e.nome }}</h1>
+<p>Telefone: {{ e.telefone }}{% if e.email %} · E-mail: {{ e.email }}{% endif %}</p>
+{% if pode_escrever %}<p><a class="botao botao-secundario" href="{{ url_for('encarregados.editar', enc_id=e.id) }}">Editar encarregado</a></p>{% endif %}
+<h2>Educandos</h2>
+<ul>{% for a in educandos %}<li><a href="{{ url_for('escola.aluno', aluno_id=a.id) }}">{{ a.nome }}</a> (n.º {{ a.numero }}, turma {{ a.turma }})</li>{% endfor %}</ul>
+<h2>Contactos registados</h2>
+{% if contactos %}
+<div class="tabela-rolavel"><table>
+  <caption class="so-leitor">Contactos com este encarregado</caption>
+  <thead><tr><th scope="col">Data</th><th scope="col">Aluno</th><th scope="col">Meio</th><th scope="col">Resumo</th></tr></thead>
+  <tbody>{% for c in contactos %}<tr><td>{{ c.data|data_pt }}</td><td>{{ c.aluno }}</td><td>{{ c.meio }}</td><td>{{ c.resumo }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p>Ainda não há contactos registados.</p>{% endif %}
+{% endblock %}

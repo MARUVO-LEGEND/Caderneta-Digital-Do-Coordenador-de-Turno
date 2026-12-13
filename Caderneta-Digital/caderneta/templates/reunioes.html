@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Reuniões{% endblock %}
+{% block conteudo %}
+{% macro tabela(lista, legenda) %}
+<div class="tabela-rolavel"><table>
+  <caption class="so-leitor">{{ legenda }}</caption>
+  <thead><tr><th scope="col">Data</th><th scope="col">Hora</th><th scope="col">Motivo</th><th scope="col">Participantes</th><th scope="col">Estado</th></tr></thead>
+  <tbody>{% for r in lista %}
+    <tr><td>{{ r.data|data_pt }}</td><td>{{ r.hora }}</td>
+        <th scope="row"><a href="{{ url_for('reunioes.detalhe', reuniao_id=r.id) }}">{{ r.motivo|truncate(60) }}</a></th>
+        <td>{{ r.participantes }}</td><td>{{ estados[r.estado] }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% endmacro %}
+<h1>Reuniões</h1>
+{% if pode_escrever %}<p><a class="botao" href="{{ url_for('reunioes.nova') }}">Agendar reunião</a></p>{% endif %}
+<h2>Próximas reuniões</h2>
+{% if proximas %}{{ tabela(proximas, 'Próximas reuniões agendadas') }}{% else %}<p>Não há reuniões agendadas.</p>{% endif %}
+<h2>Anteriores e outras</h2>
+{% if outras %}{{ tabela(outras, 'Reuniões anteriores, realizadas ou canceladas') }}{% else %}<p>Sem registos.</p>{% endif %}
+{% endblock %}

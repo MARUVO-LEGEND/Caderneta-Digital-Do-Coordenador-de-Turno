@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import resumo_erros, erro_campo, invalido, caixas_alunos %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block conteudo %}
+<h1>{{ titulo }}</h1>
+<p class="ajuda">Use apenas dados fictícios.</p>
+{{ resumo_erros(erros) }}
+<form method="post" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="nome">Nome completo</label>
+    {{ erro_campo(erros, 'nome') }}
+    <input id="nome" name="nome" value="{{ v.nome }}" maxlength="80" required{{ invalido(erros, 'nome') }}></div>
+  <div class="campo"><label for="telefone">Telefone</label>
+    {{ erro_campo(erros, 'telefone') }}
+    <input id="telefone" name="telefone" type="tel" value="{{ v.telefone }}" maxlength="16" required{{ invalido(erros, 'telefone') }}></div>
+  <div class="campo"><label for="email">E-mail (opcional)</label>
+    {{ erro_campo(erros, 'email') }}
+    <input id="email" name="email" type="email" value="{{ v.email }}" maxlength="80"{{ invalido(erros, 'email') }}></div>
+  {{ caixas_alunos('educandos', grupos, ids, erros, 'Educandos', 'Escolha os alunos de quem é encarregado. Um aluno pode ter mais de um encarregado.') }}
+  <button type="submit" class="botao">Guardar</button>
+  <a href="{{ url_for('encarregados.listar') }}">Cancelar</a>
+</form>
+{% endblock %}

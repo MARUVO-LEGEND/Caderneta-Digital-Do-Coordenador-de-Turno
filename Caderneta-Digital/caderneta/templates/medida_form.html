@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import resumo_erros, erro_campo, invalido %}
+{% block titulo %}Registar medida{% endblock %}
+{% block conteudo %}
+<h1>Registar medida</h1>
+<p>Ocorrência n.º {{ oc.id }} — {{ oc.tipo }}, {{ oc.data|data_pt }}</p>
+{{ resumo_erros(erros) }}
+<form method="post" class="formulario" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="campo"><label for="aluno_id">Aluno</label>
+    {{ erro_campo(erros, 'aluno_id') }}
+    <select id="aluno_id" name="aluno_id" required{{ invalido(erros, 'aluno_id') }}>
+      <option value="">Escolha o aluno</option>
+      {% for e in envolvidos %}<option value="{{ e.id }}" {{ 'selected' if v.aluno_id == e.id|string }}>{{ e.nome }}</option>{% endfor %}
+    </select></div>
+  <div class="campo"><label for="tipo">Tipo de medida</label>
+    {{ erro_campo(erros, 'tipo') }}
+    <select id="tipo" name="tipo" required{{ invalido(erros, 'tipo') }}>
+      <option value="">Escolha o tipo</option>
+      {% for t in tipos %}<option value="{{ t }}" {{ 'selected' if v.tipo == t }}>{{ t }}</option>{% endfor %}
+    </select></div>
+  <div class="campo"><label for="descricao">Descrição da medida ou decisão</label>
+    {{ erro_campo(erros, 'descricao') }}
+    <textarea id="descricao" name="descricao" rows="4" maxlength="2000" required{{ invalido(erros, 'descricao') }}>{{ v.descricao }}</textarea></div>
+  <div class="linha">
+    <div class="campo"><label for="data_decisao">Data da decisão</label>
+      {{ erro_campo(erros, 'data_decisao') }}
+      <input type="date" id="data_decisao" name="data_decisao" value="{{ v.data_decisao }}" required{{ invalido(erros, 'data_decisao') }}></div>
+    <div class="campo"><label for="prazo">Prazo de cumprimento (opcional)</label>
+      {{ erro_campo(erros, 'prazo') }}
+      <input type="date" id="prazo" name="prazo" value="{{ v.prazo }}"{{ invalido(erros, 'prazo') }}></div>
+  </div>
+  <div class="campo"><label for="estado">Estado</label>
+    {{ erro_campo(erros, 'estado') }}
+    <select id="estado" name="estado"{{ invalido(erros, 'estado') }}>
+      {% for chave, nome in estados.items() %}<option value="{{ chave }}" {{ 'selected' if v.estado == chave }}>{{ nome }}</option>{% endfor %}
+    </select></div>
+  <button type="submit" class="botao">Guardar medida</button>
+  <a href="{{ url_for('ocorrencias.detalhe', oc_id=oc.id) }}">Cancelar</a>
+</form>
+{% endblock %}

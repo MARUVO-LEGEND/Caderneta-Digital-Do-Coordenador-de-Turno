@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado_etiqueta %}
+{% block titulo %}Ocorrência n.º {{ oc.id }}{% endblock %}
+{% block conteudo %}
+<h1>Ocorrência n.º {{ oc.id }}</h1>
+<dl class="detalhes">
+  <dt>Data</dt><dd>{{ oc.data|data_pt }}{% if oc.hora %} às {{ oc.hora }}{% endif %}</dd>
+  <dt>Tipo</dt><dd>{{ oc.tipo }}</dd>
+  {% if oc.local %}<dt>Local</dt><dd>{{ oc.local }}</dd>{% endif %}
+  <dt>Registada por</dt><dd>{{ oc.autor }}</dd>
+</dl>
+<h2>Descrição</h2>
+<p class="texto-livre">{{ oc.descricao }}</p>
+
+<h2>Alunos</h2>
+<ul>
+  {% for a in alunos %}
+  <li><a href="{{ url_for('escola.aluno', aluno_id=a.id) }}">{{ a.nome }}</a> ({{ a.turma }}) —
+      {{ 'envolvido' if a.papel == 'envolvido' else 'testemunha' }}</li>
+  {% endfor %}
+</ul>
+
+{% if pessoas %}
+<h2>Outras pessoas</h2>
+<ul>{% for p in pessoas %}
+  <li>{{ p.nome }}{% if p.funcao %} ({{ p.funcao }}){% endif %} — {{ 'testemunha' if p.tipo == 'testemunha' else 'interveniente' }}</li>
+{% endfor %}</ul>
+{% endif %}
+
+<h2>Medidas e decisões</h2>
+{% if medidas %}
+<ul class="medidas">
+  {% for m in medidas %}
+  <li>
+    <p><strong>{{ m.tipo }}</strong> — {{ m.aluno }} {{ estado_etiqueta(m.estado, estados) }}</p>
+    <p class="texto-livre">{{ m.descricao }}</p>
+    <p class="suave">Decisão em {{ m.data_decisao|data_pt }}{% if m.prazo %} · prazo {{ m.prazo|data_pt }}{% endif %}{% if m.data_cumprimento %} · cumprida em {{ m.data_cumprimento|data_pt }}{% endif %}</p>
+    {% if pode_escrever %}
+    <form method="post" action="{{ url_for('medidas.medida_estado', medida_id=m.id) }}" class="em-linha">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="estado-{{ m.id }}">Estado da medida de {{ m.aluno }}</label>
+      <select id="estado-{{ m.id }}" name="estado">
+        {% for chave, nome in estados.items() %}<option value="{{ chave }}" {{ 'selected' if m.estado == chave }}>{{ nome }}</option>{% endfor %}
+      </select>
+      <button type="submit" class="botao botao-secundario">Actualizar estado</button>
+    </form>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p>Ainda não há medidas registadas nesta ocorrência.</p>{% endif %}
+
+{% if pode_escrever %}
+<p>
+  <a class="botao" href="{{ url_for('medidas.medida_nova', oc_id=oc.id) }}">Registar medida</a>
+  <a class="botao botao-secundario" href="{{ url_for('ocorrencias.editar', oc_id=oc.id) }}">Editar ocorrência</a>
+</p>
+{% endif %}
+<p><a href="{{ url_for('ocorrencias.listar') }}">Voltar à lista de ocorrências</a></p>
+{% endblock %}
